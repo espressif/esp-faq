@@ -406,10 +406,12 @@ ESP32-P4 支持 USB 吗?
 
 --------------
 
-ESP32-P4 如何使用 USB FS PHY 做主机?
+ESP32-P4 如何使用 USB FS PHY 做主机？
 ----------------------------------------
 
-  在调用 USB 主机初始化函数 ``usb_host_install`` 时，传入结构体参数中 ``peripheral_map`` 的值设为 ``BIT1`` 即可使用 USB FS PHY 做主机。
+  在 ESP32-P4 上，调用 ``usb_host_install()`` 时，将 ``usb_host_config_t`` 的 ``peripheral_map`` 设为 ``BIT1``，即可使用 ``OTG_FS`` 控制器作为 USB 主机。在默认配置下，该控制器连接到 ``FS_PHY2``，D− 接 GPIO26，D+ 接 GPIO27。
+
+  此配置需要 ESP-IDF 提供 ``peripheral_map`` 字段。在 v5.4.x 系列中，该字段从 v5.4.3 开始提供；在 v5.5.x 系列中，从 v5.5.1 开始提供。
 
 --------------
 

@@ -409,7 +409,9 @@ Does ESP32-P4 support USB?
 How to Use USB FS PHY as a Host with ESP32-P4?
 ----------------------------------------------
 
-  When calling the USB host initialization function ``usb_host_install``, you can use the USB FS PHY as the host by setting the value of ``peripheral_map`` in the structure parameter to ``BIT1``.
+  On ESP32-P4, set ``usb_host_config_t.peripheral_map`` to ``BIT1`` when calling ``usb_host_install()`` to use the ``OTG_FS`` controller as a USB host. In the default configuration, this controller connects to ``FS_PHY2``, with D− on GPIO26 and D+ on GPIO27.
+
+  This configuration requires an ESP-IDF version that provides the ``peripheral_map`` field. The field is available starting with v5.4.3 in the v5.4.x series and v5.5.1 in the v5.5.x series.
 
 --------------
 
