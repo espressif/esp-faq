@@ -190,7 +190,7 @@ Do ESP8266/ESP32/ESP32-S2/S3/C2/C3/C6/C5/C61 support web/SoftAP provisioning?
   Yes.
 
   - For ESP8266, please refer to example `ESP8266 softap_prov <https://github.com/espressif/ESP8266_RTOS_SDK/tree/master/examples/provisioning/legacy/softap_prov>`_.
-  - For ESP32/ESP32-S2/S3/C2/C3/C6/C5/C61, please refer to example `network_provisioning <https://github.com/espressif/idf-extra-components/tree/master/network_provisioning>`_.
+  - For ESP32/ESP32-S2/ESP32-S3/ESP32-C2/ESP32-C3/ESP32-C6/ESP32-C5/ESP32-C61, please refer to example `network_provisioning <https://github.com/espressif/idf-extra-components/tree/master/network_provisioning>`_.
 
 --------------
 
@@ -811,7 +811,7 @@ During the on-hook test for an ESP32 device, the following log shows. What does 
     [21-01-27_14:53:58]I (81449417) wifi:new:<7,0>, old:<7,2>, ap:<255,255>, sta:<7,0>, prof:1
     [21-01-27_14:53:59]I (81450337) wifi:new:<7,2>, old:<7,0>, ap:<255,255>, sta:<7,2>, prof:1
 
-  - The value after ``new`` represents the current primary and secondary channel; the value after ``old`` represents the last primary and secondary channel; and the value after ``ap`` represents the primary and secondary channel of the current ESP32 AP, which will be 255 if softAP is not enabled; the value after ``sta`` represents primary and secondary channel of the current ESP32 sta; and ``prof`` is the channel of ESP32's softAP stored in NVS.
+  - The value after ``new`` represents the current primary and secondary channel; the value after ``old`` represents the last primary and secondary channel; and the value after ``ap`` represents the primary and secondary channel of the current ESP32 AP, which will be 255 if SoftAP is not enabled; the value after ``sta`` represents primary and secondary channel of the current ESP32 sta; and ``prof`` is the channel of ESP32's SoftAP stored in NVS.
   - For the numerical values represented by the secondary channel, please refer to `wifi_second_chan_t <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_wifi.html#_CPPv420esp_wifi_set_channel7uint8_t18wifi_second_chan_t>`__.
   - The above log indicates that router is switching between HT20 and HT40 minus. You can check the Wi-Fi bandwidth setting of the router.
 
@@ -889,7 +889,7 @@ How to obtain the RSSI of the station connected when ESP32 is used in AP mode?
           }
       }
 
-  - The RSSI obtained by ``esp_wifi_ap_get_sta_list`` is the average value over a period of time, not real-time RSSI. The previous RSSI has a weight of 13, and the new RSSI has a weight of 3. The RSSI is updated when it is or larger than 100ms, the old rssi_arg is used when updating as: ``rssi_avg = rssi_avg*13/16 + new_rssi * 3/16``.
+  - The RSSI obtained by ``esp_wifi_ap_get_sta_list`` is the average value over a period of time, not real-time RSSI. The previous RSSI has a weight of 13, and the new RSSI has a weight of 3. The RSSI is updated when it is or larger than 100 ms, the old rssi_arg is used when updating as: ``rssi_avg = rssi_avg*13/16 + new_rssi * 3/16``.
 
 ---------------
 
@@ -1145,7 +1145,7 @@ How do I debug the ESP32 station that is connected to a router but does not get 
 
 -----------------
 
-When ESP32 works as a softAP, the station connected to it does not get the IP. How to debug?
+When ESP32 works as a SoftAP, the station connected to it does not get the IP. How to debug?
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 
   To open the debug log of DHCP in lwIP for debugging, please go to `dhcpserver.c <https://github.com/espressif/esp-idf/blob/v4.0.1/components/lwip/apps/dhcpserver/dhcpserver.c#L63>`_ and change ``#define DHCPS_DEBUG 0`` to ``#define DHCPS_DEBUG 1``.
@@ -1194,7 +1194,7 @@ Sometimes the rate drops or even a disconnection occurs after a period of iperf 
   - Possible reasons:
 
     - Bad network environment.
-    - Incompatibility between the computer or mobile phone and the ESP32-S2 or ESP32-S3 softAP.
+    - Incompatibility between the computer or mobile phone and the ESP32-S2 or ESP32-S3 SoftAP.
     - Modem-sleep affects throughput. In earlier IDF version before v5.1, it is recommended to manually disable Modem-sleep when conducting iperf testing.
 
   - Solutions:
@@ -1227,7 +1227,7 @@ Why is this log frequently printed when the phone connects to the ESP32-S3 that 
 
 --------------
 
-Does ESP32 support the coexistence of the network port (LAN8720) and Wi-Fi (Wifi-AP)?
+Does ESP32 support the coexistence of the network port (LAN8720) and Wi-Fi (Wi-Fi AP)?
 -------------------------------------------------------------------------------------------------------
 
   Yes, this can be achieved by writing the detection events of both connections as one.
@@ -1623,7 +1623,7 @@ After disabling modem sleep, the ping latency is still high. How can it be furth
 
   - The following optimizations can be performed:
 
-    1. Try to disable the WIFI AMPDU feature;
+    1. Try to disable the Wi-Fi AMPDU feature;
     2. Refer to the relevant documents in `Wi-Fi Driver <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/wifi.html#how-to-improve-wi-fi-performance>`_ based on your target, and try to improve Wi-Fi performance.
 
   - If the peer is also an ESP device and requires extremely low latency, it is recommended to use direct connection protocols such as `ESP-NOW <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html>`_ to reduce latency.
@@ -1675,3 +1675,20 @@ What is the switching time between 2.4 GHz and 5 GHz when ESP32-C5 scans?
 ------------------------------------------------------------------------------------------------------------------------
 
   1.5 ms.
+
+--------------
+
+How can I speed up dual-band Wi-Fi scans on ESP32-C5 with Bluetooth enabled while minimizing missed APs?
+------------------------------------------------------------------------------------------------------------------------
+
+  Bluetooth and Wi-Fi share the radio. With Bluetooth enabled, a dual-band Wi-Fi scan can take considerably longer than with Wi-Fi alone. The total scan time also depends on the number of channels allowed by the current country code (especially 5 GHz `DFS <https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32c5/api-guides/wifi.html#dynamic-frequency-selection-dfs>`__ channels), the scan type, and the dwell time per channel.
+
+  For ESP-IDF v5.5.4, try the following steps in order:
+
+  1. **Scan commonly used channels first.** Set ``channel`` in ``wifi_scan_config_t`` to ``0``, and use `channel_bitmap <https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32c5/api-reference/network/esp_wifi.html#_CPPv4N18wifi_scan_config_t14channel_bitmapE>`__ to select the channels the target AP normally uses. If the first scan finds the AP, stop. Otherwise, scan the remaining allowed channels. The first scan covers fewer channels, so it returns before a full scan and shows whether the target AP is on those channels. If the second scan is also required, measure the total time. Two passes are not necessarily faster overall than one full scan.
+
+  2. **Shorten the passive scan dwell time.** On 5 GHz DFS channels, ESP32-C5 scans only passively. The default dwell time is 360 ms per channel. Try setting ``scan_time.passive`` in ``wifi_scan_config_t`` to about 240 ms. Under the same conditions, compare the scan time and how often the target AP is found. If the dwell time is too short, the device can miss beacon frames and fail to find APs.
+
+  3. **Limit the allowed channels to what the product needs.** Follow local regulations, and call ``esp_wifi_set_country()`` to set ``wifi_country_t``. For the 2.4 GHz band, set the start channel and the number of channels with ``schan`` and ``nchan``. For the 5 GHz band, set ``WIFI_COUNTRY_POLICY_MANUAL`` and use ``wifi_5g_channel_mask`` to exclude DFS channels that the product does not need. This setting is stored in flash and changes which channels the device can use. To limit only one scan, use ``channel_bitmap`` instead.
+
+  If scan time is critical, check later ESP-IDF releases for scan improvements when Wi-Fi and Bluetooth coexist, and measure again in the target environment.
