@@ -774,7 +774,7 @@ esptouch 配网失败概率较高的原因有哪些？
   - 手机连接的热点使用人数较多。
   - 手机连接的热点信号质量较差。
   - 路由器不转发组播数据。
-  - 路由器开启了双频合一，手机连接到 5G 频段。
+  - 路由器开启了双频合一，手机连接到 5 GHz 频段。
 
 ----------------
 
@@ -866,7 +866,7 @@ Wi-Fi 模块如何设置国家码？
 
 -------------------------------------
 
-ESP32 的 Wi-Fi 模块仅支持 2.4 GHz 频率的带宽，如果在进行连网配置时使用 2.4G 和 5G 多频合一的路由器，Wi-Fi 能否配网成功？
+ESP32 的 Wi-Fi 模块仅支持 2.4 GHz 频率的带宽，如果在进行连网配置时使用 2.4 GHz 和 5 GHz 多频合一的路由器，Wi-Fi 能否配网成功？
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   路由器设置为多频合一的模式（一个 Wi-Fi 账号同时支持 2.4 GHz 和 5 GHz），ESP32 设备可以正常连接 Wi-Fi。
@@ -1518,11 +1518,11 @@ ESP32-C6 的 Wi-Fi 6 模式和 HT40 之间的共存关系是怎样的？
 
 ------------------
 
-ESP32-C5 是否支持同时使用 2.4GHz 和 5GHz 的 Wi-Fi 功能？
+ESP32-C5 是否支持同时使用 2.4 GHz 和 5 GHz 的 Wi-Fi 功能？
 ---------------------------------------------------------------------------------------------------------------------------------
 
-  - ESP32-C5 芯片支持 2.4GHz 和 5GHz 两根天线接口，但同一时刻只能使用其中一根。天线的选择需要通过软件控制 GPIO 电平切换，具体实现可参考 `esp-idf/examples/phy/antenna <https://github.com/espressif/esp-idf/tree/v5.4/examples/phy/antenna>`_ 例程。
-  - ESP32-C5 系列的模组（如 ESP32-C5-WROOM-1）只提供了一个天线接口，因此不存在物理上两根天线的切换。在这种情况下，不同频段（2.4GHz 和 5GHz）采用同一根天线，由软件在不同时间段内调度来实现分时复用，用户无法使用 GPIO 自行切换。
+  - ESP32-C5 芯片支持 2.4 GHz 和 5 GHz 两根天线接口，但同一时刻只能使用其中一根。天线的选择需要通过软件控制 GPIO 电平切换，具体实现可参考 `esp-idf/examples/phy/antenna <https://github.com/espressif/esp-idf/tree/v5.4/examples/phy/antenna>`_ 例程。
+  - ESP32-C5 系列的模组（如 ESP32-C5-WROOM-1）只提供了一个天线接口，因此不存在物理上两根天线的切换。在这种情况下，不同频段（2.4 GHz 和 5 GHz）采用同一根天线，由软件在不同时间段内调度来实现分时复用，用户无法使用 GPIO 自行切换。
 
 -------------
 
@@ -1596,7 +1596,7 @@ ESP32-C5 启用 5 GHz 频段 SoftAP 时，是否会启用 DFS 以避免对同信
 ESP32-C5 如何配置工作的频段 (2.4 GHz/5.8 GHz)?
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  ESP32-C5 目前不支持双频同时工作，同一时刻只能工作在单个频段下面，可以使用 `esp_wifi_set_band_mode() <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv422esp_wifi_set_band_mode16wifi_band_mode_t>`_ 设置频段模式，默认值为 WIFI_BAND_MODE_AUTO，会在 2.4G 和 5G 频段进行扫描，可以在 2.4G / 5G 中自由选择，当测试环境中有多个同名 2.4G 或者 5G 热点时，会选择 RSSI 最好的热点去连接；当设置为  WIFI_BAND_MODE_5G_ONLY 时，只能连接 5G 热点；当设置为 WIFI_BAND_MODE_2G_ONLY 时，只能连接 2.4G 热点。对于双频合一的热点，可以通过 `rssi_5g_adjustment <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv4N21wifi_scan_threshold_t18rssi_5g_adjustmentE>`_  调整 offset 决定优先选择 2.4G 还是 5G。
+  ESP32-C5 目前不支持双频同时工作，同一时刻只能工作在单个频段下面，可以使用 `esp_wifi_set_band_mode() <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv422esp_wifi_set_band_mode16wifi_band_mode_t>`_ 设置频段模式，默认值为 WIFI_BAND_MODE_AUTO，会在 2.4 GHz 和 5 GHz 频段进行扫描，可以在 2.4 GHz / 5 GHz 中自由选择，当测试环境中有多个同名 2.4 GHz 或者 5 GHz 热点时，会选择 RSSI 最好的热点去连接；当设置为  WIFI_BAND_MODE_5G_ONLY 时，只能连接 5 GHz 热点；当设置为 WIFI_BAND_MODE_2G_ONLY 时，只能连接 2.4 GHz 热点。对于双频合一的热点，可以通过 `rssi_5g_adjustment <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv4N21wifi_scan_threshold_t18rssi_5g_adjustmentE>`_  调整 offset 决定优先选择 2.4 GHz 还是 5 GHz。
 
 ---------------
 
@@ -1640,10 +1640,10 @@ ESP32-C5 如何配置工作的频段 (2.4 GHz/5.8 GHz)?
 
 ---------------
 
-ESP32-C5 支持 5GHz 频段做 AP 热点吗？2.4G 和 5G 做 AP 时 MAC 地址是否相同？
+ESP32-C5 支持 5 GHz 频段做 AP 热点吗？2.4 GHz 和 5 GHz 做 AP 时 MAC 地址是否相同？
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  - ESP32-C5 支持在 5GHz 频段工作于 AP 模式。在 IEEE 802.11n 下支持 HT40 带宽；在 IEEE 802.11ac 和 IEEE 802.11ax 下不支持 40 MHz 带宽。在 802.11ax 模式下，仅支持 HE 速率和 BSS Color 功能，不支持 OFDMA、MU-MIMO 等其他特性。此外，C5 当前不支持双频同时工作，任一时刻仅能工作在单一频段。
+  - ESP32-C5 支持在 5 GHz 频段工作于 AP 模式。在 IEEE 802.11n 下支持 HT40 带宽；在 IEEE 802.11ac 和 IEEE 802.11ax 下不支持 40 MHz 带宽。在 802.11ax 模式下，仅支持 HE 速率和 BSS Color 功能，不支持 OFDMA、MU-MIMO 等其他特性。此外，ESP32-C5 当前不支持双频同时工作，任一时刻仅能工作在单一频段。
   - 在 AP 模式下，2.4 GHz 和 5 GHz 共用同一个 MAC 地址。
 
 ---------------
@@ -1655,10 +1655,10 @@ ESP 芯片是否支持 Wi-Fi Direct / Wi-Fi P2P？
 
 ---------------
 
-ESP32-C5 是否支持在 5G 频段上使用 ESP-NOW？
+ESP32-C5 是否支持在 5 GHz 频段上使用 ESP-NOW？
 ------------------------------------------------------------------------------------------------------------------------
 
-  支持，配置 5G 频段的信道即可。
+  支持，配置 5 GHz 频段的信道即可。
 
 ---------------
 
@@ -1668,3 +1668,10 @@ ESP 系列芯片支持 AMPDU 功能 吗？如何启用与禁用？
   支持 Wi-Fi 功能的 ESP 芯片都支持 AMPDU，可以通过 ``Component config`` > ``Wi-Fi`` 下的 `CONFIG_ESP_WIFI_AMPDU_TX_ENABLED <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/api-reference/kconfig-reference.html#config-esp-wifi-ampdu-tx-enabled>`_ 和 `CONFIG_ESP_WIFI_AMPDU_RX_ENABLED <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/api-reference/kconfig-reference.html#config-esp-wifi-ampdu-rx-enabled>`_ 启用与禁用 TX 和 RX 方向的 AMPDU。
 
   需要注意的是：若路由器不支持 AMPDU，ESP 芯片会在连接时自动关闭 AMPDU，或者出现连接失败问题。同时非常不建议关闭 RX AMPDU，这有很大概率引起兼容性问题、导致连接失败。另外在无线环境很差的情况，ESP 芯片会暂时关闭 TX AMPDU，等到环境变好会恢复。
+
+---------------
+
+ESP32-C5 2.4 GHz 和 5 GHz 扫描时的切换时间是多少？
+------------------------------------------------------------------------------------------------------------------------
+
+  1.5 ms。
