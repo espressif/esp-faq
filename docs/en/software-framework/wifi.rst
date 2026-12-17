@@ -101,7 +101,7 @@ What is the definition for Wi-Fi channel? Can I select any channel of my choice?
 
 --------------
 
-[LWIP] How to configure ESP32's static IP when it is in Station mode？
+[LWIP] How to configure ESP32's static IP when it is in Station mode?
 ----------------------------------------------------------------------------------
 
   Since ESP-IDF v4.2 and later versions do not have tcp/ip interfaces anymore, it is recommended to use the `ESP-NETIF <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_netif.html>`_ interface instead. The code example is as follows：
@@ -233,7 +233,7 @@ What is the supported Wi-Fi frequency band and power meter for ESP32?
 
 --------------
 
-What is the maximum value of ESP32 Wi-Fi RF power？
+What is the maximum value of ESP32 Wi-Fi RF power?
 -----------------------------------------------------------
 
   The output RF power of ESP32 can be set to 20 dBm at maximum.
@@ -256,7 +256,7 @@ How does ESP32 adjust Wi-Fi TX power?
 
 --------------
 
-[Connect] How do Wi-Fi modules rank signal strength levels based on RSSI values？
+[Connect] How do Wi-Fi modules rank signal strength levels based on RSSI values?
 --------------------------------------------------------------------------------------------
 
   We do not have a rating for RSSI signal strength. You can take the calculation method from Android system for reference if you need a standard for classification.
@@ -346,7 +346,7 @@ Does ESP32 perform domain name resolution each time it connects to the server?
 
 --------------
 
-[Connect] What does bcn_timeout, ap_probe_send_start mean？
+[Connect] What does bcn_timeout, ap_probe_send_start mean?
 ----------------------------------------------------------------------
 
   The STA does not receive the Beacon frame within the specified time (6 s by default for ESP32, equals to 60 Beacon Intervals).
@@ -368,7 +368,7 @@ Does ESP32 perform domain name resolution each time it connects to the server?
 
 --------------
 
-[Connect] When does ESP32 disconnect from SoftAP in station mode？
+[Connect] When does ESP32 disconnect from SoftAP in station mode?
 ----------------------------------------------------------------------------
 
   By default, the ESP32 will disconnect from the AP if it does not receive any beacon for 6 s. This time can be modified via `esp_wifi_set_inactive_time <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_wifi.html#_CPPv426esp_wifi_set_inactive_time16wifi_interface_t8uint16_t>`_.
@@ -388,14 +388,14 @@ Does ESP32 perform domain name resolution each time it connects to the server?
 
 --------------
 
-[Scan] What is the maximum number of APs that can be scanned？
+[Scan] What is the maximum number of APs that can be scanned?
 -------------------------------------------------------------------------
 
   There is no limit to the maximum number of APs that can be scanned. The number depends on how many APs are around and configurations of the scanning parameters, such as the time spent on each channel, the longer time spent on each channel the more likely it is to find all the APs.
 
 --------------
 
-[Scan] Can I choose to connect the best AP when there are multiple APs with identical ssid/password during the scan？
+[Scan] Can I choose to connect the best AP when there are multiple APs with identical ssid/password during the scan?
 --------------------------------------------------------------------------------------------------------------------------------
 
   By default, the scan type is WIFI_FAST_SCAN, which makes the STA always connects the first AP during the scan. If you expect to connect the best AP, please set scan_method to WIFI_ALL_CHANNEL_SCAN and configure sort_method to determine whether to choose the AP with the strongest RSSI or connect to the most secure AP.
@@ -429,7 +429,7 @@ Does ESP32 perform domain name resolution each time it connects to the server?
 
 --------------
 
-[LWIP] What is the retransmission interval of TCP？
+[LWIP] What is the retransmission interval of TCP?
 --------------------------------------------------------
 
   When ESP32 acts as the sender, the initial retransmission interval of the TCP protocol is usually set to 3 seconds. If the receiver does not send an ACK message, the next retransmission interval will be determined based on the Jacobson algorithm. The retransmission interval will be exponentially increased. Specially, it will be increased by 2, 4, 8, 16, 32 seconds gradually. This retransmission interval is not fixed and you can adjust it by changing some parameters such as timeout time and the size of sliding window.
@@ -461,7 +461,7 @@ Does ESP32 perform domain name resolution each time it connects to the server?
 
 --------------
 
-[Sleep] How low can the speedstep function go for ESP32 in modem sleep mode？
+[Sleep] How low can the speedstep function go for ESP32 in modem sleep mode?
 ----------------------------------------------------------------------------------------
 
   For now, the CPU clock can go down to as low as 40 MHz.
@@ -527,7 +527,7 @@ Does ESP32 Wi-Fi support roaming between different APs with the same SSID?
 
 --------------
 
-[Connect] After the NONOS_SDK updated from version `2.1.0` to `2.2.2`, why does the connecting time become longer？
+[Connect] After the NONOS_SDK updated from version `2.1.0` to `2.2.2`, why does the connecting time become longer?
 ----------------------------------------------------------------------------------------------------------------------------------
 
   Please update to version `master`, which has solved the incompatibility issue between the CCMP encryption and some APs.
@@ -548,7 +548,7 @@ How does ESP32 receive and transmit Wi-Fi 802.11 packets?
 
 --------------
 
-[Connect] The ESP32 and ESP8266 failed to connect to router, what could be the reasons？
+[Connect] The ESP32 and ESP8266 failed to connect to router, what could be the reasons?
 -----------------------------------------------------------------------------------------------
 
   - Please check if the SSID or password is wrong.
@@ -558,7 +558,7 @@ How does ESP32 receive and transmit Wi-Fi 802.11 packets?
 
 --------------
 
-[Connect] What kind of networking methods does ESP8266 have？
+[Connect] What kind of networking methods does ESP8266 have?
 -----------------------------------------------------------------------
 
   - SmartConfig mode: using SmartConfig. The device scans feature pack in sniffer mode.
@@ -578,7 +578,7 @@ How does ESP32 receive and transmit Wi-Fi 802.11 packets?
 
 --------------
 
-[Connect] Does ESP8266 Wi-Fi support WPA2 enterprise-level encryption？
+[Connect] Does ESP8266 Wi-Fi support WPA2 enterprise-level encryption?
 ------------------------------------------------------------------------------
 
   - Yes. Please refer to example `wpa2_enterprise <https://github.com/espressif/ESP8266_RTOS_SDK/tree/master/examples/wifi/wpa2_enterprise>`_.
@@ -620,14 +620,14 @@ Do Espressif's chips support WPA3?
 
 --------------
 
-What is the retransmission time for ESP32's data frame and management frame？Can this be configured？
+What is the retransmission time for ESP32's data frame and management frame?Can this be configured?
 -----------------------------------------------------------------------------------------------------------
 
   The retransmission time is 31 and it can not be configured.
 
 --------------
 
-How to customize the hostname for ESP32？
+How to customize the hostname for ESP32?
 ----------------------------------------------
 
   - Taking ESP-IDF V4.2 as an example, you can go to menuconfig > Component Config > LWIP > Local netif hostname, and type in the customized hostname.
@@ -635,7 +635,7 @@ How to customize the hostname for ESP32？
 
 --------------
 
-How to obtain 802.11 Wi-Fi packets？
+How to obtain 802.11 Wi-Fi packets?
 ----------------------------------------
 
   - Please refer to `Wireshark User Guide <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/wireshark-user-guide.html>`_ in ESP-IDF Programming Guide.
@@ -643,7 +643,7 @@ How to obtain 802.11 Wi-Fi packets？
 
 --------------
 
-Does ESP32 Wi-Fi support PMF (Protected Management Frames) and PFS (Perfect Forward Secrecy)？
+Does ESP32 Wi-Fi support PMF (Protected Management Frames) and PFS (Perfect Forward Secrecy)?
 -----------------------------------------------------------------------------------------------------
 
   The PMF is supported both in WPA2 and WPA3, and PFS is supported in WPA3.
@@ -774,7 +774,7 @@ What are the reasons for the high failure rate of esptouch networking?
   - The same hotspot is connected too many people.
   - The signal quality of the hotspot connected by cell phone is poor.
   - The router does not forward multicast data.
-  - The router has enabled dual-band integration, and the phone is connected to the 5G frequency band.
+  - The router has enabled dual-band integration, and the phone is connected to the 5 GHz frequency band.
 
 ----------------
 
@@ -866,7 +866,7 @@ When using ESP32 as a SoftAP and have it connected to an iPhone, a warning promp
 
 ---------------
 
-Since ESP32's Wi-Fi module only supports 2.4 GHz of bandwidth, can Wi-Fi networking succeed when using a multi-frequency router with both 2.4 GHz and 5 GHz of bandwidth？
+Since ESP32's Wi-Fi module only supports 2.4 GHz of bandwidth, can Wi-Fi networking succeed when using a multi-frequency router with both 2.4 GHz and 5 GHz of bandwidth?
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   Please set your router to multi-frequency mode (can support 2.4 GHz and 5 GHz for one Wi-Fi account), and the ESP32 device can connect to Wi-Fi normally.
@@ -1365,7 +1365,7 @@ Why can't the ESP32 Wi-Fi Station connect to a Wi-Fi hotspot in 2.4 GHz Enhanced
 
 --------------
 
-How to determine whether the connected Wi-Fi applies Wi-Fi 4 or Wi-Fi 6？
+How to determine whether the connected Wi-Fi applies Wi-Fi 4 or Wi-Fi 6?
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   - You can use `esp_wifi_sta_get_negotiated_phymode(wifi_phy_mode_t *phymode) <https://github.com/espressif/esp-idf/blob/5f4249357372f209fdd57288265741aaba21a2b1/components/esp_wifi/include/esp_wifi.h#L1454>`__ to obtian the mode of the current connected station. Here is an example:
@@ -1518,11 +1518,11 @@ When running the `ESP8266_RTOS_SDK/examples/wifi/getting_started/station <https:
 
 ------------------
 
-Does ESP32-C5 support simultaneous use of 2.4GHz and 5GHz Wi-Fi?
+Does ESP32-C5 support simultaneous use of 2.4 GHz and 5 GHz Wi-Fi?
 ---------------------------------------------------------------------------------------------------------------------------------
 
-  - ESP32-C5 chip supports two antenna interfaces for 2.4GHz and 5GHz, but only one can be used at a time. Antenna selection is controlled via software by switching GPIO levels. For implementation details, refer to the `esp-idf/examples/phy/antenna <https://github.com/espressif/esp-idf/tree/v5.4/examples/phy/antenna>`_ example.
-  - Modules of ESP32-C5 series (such as ESP32-C5-WROOM-1) provide only a single antenna interface, so there is no antenna switching physically speaking. In this case, the same antenna is used for both frequency bands (2.4GHz and 5GHz), with software controlling the switching through time-division multiplexing. Users cannot manually switch antennas via GPIO.
+  - ESP32-C5 chip supports two antenna interfaces for 2.4 GHz and 5 GHz, but only one can be used at a time. Antenna selection is controlled via software by switching GPIO levels. For implementation details, refer to the `esp-idf/examples/phy/antenna <https://github.com/espressif/esp-idf/tree/v5.4/examples/phy/antenna>`_ example.
+  - Modules of ESP32-C5 series (such as ESP32-C5-WROOM-1) provide only a single antenna interface, so there is no antenna switching physically speaking. In this case, the same antenna is used for both frequency bands (2.4 GHz and 5 GHz), with software controlling the switching through time-division multiplexing. Users cannot manually switch antennas via GPIO.
 
 -------------
 
@@ -1596,7 +1596,7 @@ When enabling the 5 GHz band SoftAP on ESP32-C5, will DFS be activated to avoid 
 How to configure the working frequency band (2.4 GHz/5.8 GHz) of ESP32-C5?
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  The ESP32-C5 does not currently support simultaneous dual-band operation; it can operate on only one band at a time. You can use `esp_wifi_set_band_mode() <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv422esp_wifi_set_band_mode16wifi_band_mode_t>`_ to set the band mode. The default value is WIFI_BAND_MODE_AUTO, which scans both 2.4G and 5G bands, allowing flexible selection. In test environments where multiple hotspots with the same SSID exist on both bands, the device connects to the one with the strongest RSSI. When set to WIFI_BAND_MODE_5G_ONLY, it can only connect to 5G hotspots. When set to WIFI_BAND_MODE_2G_ONLY, it can only connect to 2.4G hotspots. For dual-band unified SSIDs, you can adjust the preference for 2.4G or 5G using the `rssi_5g_adjustment <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv4N21wifi_scan_threshold_t18rssi_5g_adjustmentE>`_ parameter.
+  The ESP32-C5 does not currently support simultaneous dual-band operation; it can operate on only one band at a time. You can use `esp_wifi_set_band_mode() <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv422esp_wifi_set_band_mode16wifi_band_mode_t>`_ to set the band mode. The default value is WIFI_BAND_MODE_AUTO, which scans both 2.4 GHz and 5 GHz bands, allowing flexible selection. In test environments where multiple hotspots with the same SSID exist on both bands, the device connects to the one with the strongest RSSI. When set to WIFI_BAND_MODE_5G_ONLY, it can only connect to 5 GHz hotspots. When set to WIFI_BAND_MODE_2G_ONLY, it can only connect to 2.4 GHz hotspots. For dual-band unified SSIDs, you can adjust the preference for 2.4 GHz or 5 GHz using the `rssi_5g_adjustment <https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/api-reference/network/esp_wifi.html#_CPPv4N21wifi_scan_threshold_t18rssi_5g_adjustmentE>`_ parameter.
 
 ---------------
 
@@ -1640,10 +1640,10 @@ When using a packet capture tool to analyze Wi-Fi traffic, is it normal that the
 
 ---------------
 
-Does ESP32-C5 support AP mode on the 5GHz band? Do 2.4 GHz and 5 GHz share the same MAC address in AP mode?
+Does ESP32-C5 support AP mode on the 5 GHz band? Do 2.4 GHz and 5 GHz share the same MAC address in AP mode?
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  - ESP32-C5 supports working in AP mode on the 5GHz band. It supports HT40 bandwidth under IEEE 802.11n. However, 40 MHz bandwidth is not supported under IEEE 802.11ac or IEEE 802.11ax. In 802.11ax mode, only HE rates and BSS Color are supported; other features such as OFDMA and MU-MIMO are not supported. In addition, C5 currently does not support simultaneous dual-band operation, and can only work on a single band at any given time.
+  - ESP32-C5 supports working in AP mode on the 5 GHz band. It supports HT40 bandwidth under IEEE 802.11n. However, 40 MHz bandwidth is not supported under IEEE 802.11ac or IEEE 802.11ax. In 802.11ax mode, only HE rates and BSS Color are supported; other features such as OFDMA and MU-MIMO are not supported. In addition, ESP32-C5 currently does not support simultaneous dual-band operation, and can only work on a single band at any given time.
   - In AP mode, 2.4 GHz and 5 GHz share the same MAC address.
 
 ---------------
@@ -1655,10 +1655,10 @@ Do Espressif chips support Wi-Fi Direct / Wi-Fi P2P?
 
 ---------------
 
-Does ESP32-C5 support using ESP-NOW on the 5G band?
+Does ESP32-C5 support using ESP-NOW on the 5 GHz band?
 ------------------------------------------------------------------------------------------------------------------------
 
-  Yes, configure the channel on the 5G band.
+  Yes, configure the channel on the 5 GHz band.
 
 ---------------
 
@@ -1668,3 +1668,10 @@ Does the ESP series chip support the AMPDU function? How to enable and disable i
   ESP chips that support Wi-Fi functionality all support AMPDU. This can be enabled or disabled for TX and RX directions through ``Component config`` > ``Wi-Fi`` under `CONFIG_ESP_WIFI_AMPDU_TX_ENABLED <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/kconfig-reference.html#config-esp-wifi-ampdu-tx-enabled>`_ and `CONFIG_ESP_WIFI_AMPDU_RX_ENABLED <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/kconfig-reference.html#config-esp-wifi-ampdu-rx-enabled>`_.
 
   It should be noted that: If the router does not support AMPDU, the ESP chip will automatically turn off AMPDU during connection, or a connection failure may occur. At the same time, it is highly discouraged to turn off RX AMPDU, as this is likely to cause compatibility issues and lead to connection failures. Additionally, in very poor wireless conditions, the ESP chip will temporarily turn off TX AMPDU, and will resume when conditions improve.
+
+---------------
+
+What is the switching time between 2.4 GHz and 5 GHz when ESP32-C5 scans?
+------------------------------------------------------------------------------------------------------------------------
+
+  1.5 ms.
