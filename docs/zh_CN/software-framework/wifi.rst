@@ -184,13 +184,13 @@ ESP8266 SoftAP + Station 模式下，连接的 192.168.4.X ⽹段时，为什么
 
 --------------
 
-ESP8266/ESP32/ESP32-S2/S3/C2/C3/C6/C5/C61 是否支持 web/softAP 配网？
-------------------------------------------------------------------------------
+ESP8266/ESP32/ESP32-S2/ESP32-S3/ESP32-C2/ESP32-C3/ESP32-C6/ESP32-C5/ESP32-C61 是否支持 web/SoftAP 配网？
+------------------------------------------------------------------------------------------------------------
 
   支持。
 
   - ESP8266 请参考此示例 `ESP8266 softap_prov <https://github.com/espressif/ESP8266_RTOS_SDK/tree/master/examples/provisioning/legacy/softap_prov>`_；
-  - ESP32/ESP32-S2/S3/C2/C3/C6/C5/C61 请参考此示例 `network_provisioning <https://github.com/espressif/idf-extra-components/tree/master/network_provisioning>`_。
+  - ESP32/ESP32-S2/ESP32-S3/ESP32-C2/ESP32-C3/ESP32-C6/ESP32-C5/ESP32-C61 请参考此示例 `network_provisioning <https://github.com/espressif/idf-extra-components/tree/master/network_provisioning>`_。
 
 --------------
 
@@ -811,7 +811,7 @@ ESP32 模组挂机测试有时会打印类似如下 log，代表什么含义？
     [21-01-27_14:53:58]I (81449417) wifi:new:<7,0>, old:<7,2>, ap:<255,255>, sta:<7,0>, prof:1
     [21-01-27_14:53:59]I (81450337) wifi:new:<7,2>, old:<7,0>, ap:<255,255>, sta:<7,2>, prof:1
 
-  - 其中，``new`` 后的数值表示当前主次信道；``old`` 后的数值表示上次主次信道；``ap`` 后的数值表示当前 ESP32 AP 的主次信道，若没有使能 softAP 对应的值就是 255；``sta`` 后的数值表示当前 ESP32 sta 的主次信道；``prof`` 是 nvs 里面存储的 ESP32 softAP 的信道。
+  - 其中，``new`` 后的数值表示当前主次信道；``old`` 后的数值表示上次主次信道；``ap`` 后的数值表示当前 ESP32 AP 的主次信道，若没有使能 SoftAP 对应的值就是 255；``sta`` 后的数值表示当前 ESP32 sta 的主次信道；``prof`` 是 nvs 里面存储的 ESP32 SoftAP 的信道。
   - 有关次信道代表的数值，请参考 `wifi_second_chan_t <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/api-reference/network/esp_wifi.html#_CPPv420esp_wifi_set_channel7uint8_t18wifi_second_chan_t>`__。
   - 上述 log 信息表示路由器在 HT20 和 HT40 minus 之间切换，可以检查下路由器的 Wi-Fi 频宽设置。
 
@@ -828,7 +828,7 @@ ESP32 在 AP + STA 模式下，如何关闭 AP 模式?
 ESP32 使用 Wi-Fi 的功能后，是否 ADC2 的所有通道都不能使用了？
 -------------------------------------------------------------------------------------------------------------------------------------
 
-  ESP32 在使用 Wi-Fi 的情况下，没有被 Wi-Fi 占用的 ADC2 的引脚可以做普通 GPIO 使用。可参考官方 `ADC 说明 <https://docs.espressif.com/projects/esp-idf/zh_CN/v4.4.2/esp32/api-reference/peripherals/adc.html#analog-to-digital-converter-adc>`_。
+  ESP32 在使用 Wi-Fi 的情况下，没有被 Wi-Fi 占用的 ADC2 的管脚可以做普通 GPIO 使用。可参考官方 `ADC 说明 <https://docs.espressif.com/projects/esp-idf/zh_CN/v4.4.2/esp32/api-reference/peripherals/adc.html#analog-to-digital-converter-adc>`_。
 
 -----------------------------------------------------------------------------------------------------
 
@@ -889,7 +889,7 @@ ESP32 用作 AP 模式时如何获取连接进来的 station 的 RSSI？
           }
       }
 
-  - ``esp_wifi_ap_get_sta_list`` API 获取到的 RSSI 为一段时间内的平均值，不是实时的 RSSI。之前的 RSSI 权重为 13，新的 RSSI 的权重为 3。在 >= 100ms 时更新 RSSI，更新时需要使用旧的 rssi_avg：``rssi_avg = rssi_avg*13/16 + new_rssi * 3/16``。
+  - ``esp_wifi_ap_get_sta_list`` API 获取到的 RSSI 为一段时间内的平均值，不是实时的 RSSI。之前的 RSSI 权重为 13，新的 RSSI 的权重为 3。在 >= 100 ms 时更新 RSSI，更新时需要使用旧的 rssi_avg：``rssi_avg = rssi_avg*13/16 + new_rssi * 3/16``。
 
 ---------------
 
@@ -1036,7 +1036,7 @@ ESP32 如何加快 Wi-Fi 的连接速度？
 
   如下措施均可以加快 ESP32 的 Wi-Fi 连接速度：
 
-  - 设置 CPU 频率到最大，可以加快密钥计算速度。除此外还可以设置 FLASH 参数为 ``QIO、80 MHz``，代价是增加功耗。
+  - 设置 CPU 频率到最大，可以加快密钥计算速度。除此外还可以设置 flash 参数为 ``QIO、80 MHz``，代价是增加功耗。
   - 关闭 ``CONFIG_LWIP_DHCP_DOES_ARP_CHECK``，可以大幅降低获取 IP 的时间，代价是不检查局域网中是否有 IP 地址冲突。
   - 打开 ``CONFIG_LWIP_DHCP_RESTORE_LAST_IP``，保存上次获得的 IP 地址，dhcp start 时直接发送 dhcp request，省去 dhcp discover 过程。
   - 固定扫描信道。
@@ -1145,7 +1145,7 @@ ESP32 做 station 连接路由器时发现没有正常获取到 IP，如何调�
 
 -----------------
 
-ESP32 做 softAP 时发现连接它的 station 没有正常获取到 IP，如何调试？
+ESP32 做 SoftAP 时发现连接它的 station 没有正常获取到 IP，如何调试？
 -------------------------------------------------------------------------------------------
 
   请将 `dhcpserver.c <https://github.com/espressif/esp-idf/blob/v4.0.1/components/lwip/apps/dhcpserver/dhcpserver.c#L63>`_ 中的 ``#define DHCPS_DEBUG 0`` 修改为 ``#define DHCPS_DEBUG 1``，即可打开 lwIP 里 DHCP 的调试日志进调试。
@@ -1155,7 +1155,7 @@ ESP32 做 softAP 时发现连接它的 station 没有正常获取到 IP，如何
 在 ESP-IDF menuconfig 配置 ``Component config`` > ``PHY`` > ``Max Wi-Fi TX power(dBm)`` 来调整 Wi-Fi 发射功率后实际功率如何？比如设置 17 dBm 时实际最大发射功率是多少？
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  - 对于 ESP32，此时的实际最大发射功率为 16 dbm，具体请参考 `esp_wifi_set_max_tx_power() <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/api-reference/network/esp_wifi.html#_CPPv425esp_wifi_set_max_tx_power6int8_t>`_ 函数描述的映射规则。
+  - 对于 ESP32，此时的实际最大发射功率为 16 dBm，具体请参考 `esp_wifi_set_max_tx_power() <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/api-reference/network/esp_wifi.html#_CPPv425esp_wifi_set_max_tx_power6int8_t>`_ 函数描述的映射规则。
   - 对于 ESP32-C3，在 menuconfig 中配置的最大发射功率值即为实际最大功率值。
 
 -----------------
@@ -1194,7 +1194,7 @@ ESP32 在连接上路由器后发现在空闲状态下功耗偏高，大约有 6
   - 可能原因：
 
     - 网络环境不好
-    - 电脑或手机与 ESP32-S2 或 ESP32-S3 softAP 的兼容性问题，导致断线或者吞吐速率下降。
+    - 电脑或手机与 ESP32-S2 或 ESP32-S3 SoftAP 的兼容性问题，导致断线或者吞吐速率下降。
     - 休眠影响了吞吐，在较早的版本时，v5.1 前，进行 iperf 测试最好手动关闭休眠。
 
   - 解决方法：
@@ -1227,7 +1227,7 @@ ESP32 在连接上路由器后发现在空闲状态下功耗偏高，大约有 6
 
 --------------
 
-ESP32 的网口 (LAN8720) 与 Wi-Fi (Wifi-AP) 能否共存？
+ESP32 的网口 (LAN8720) 与 Wi-Fi (Wi-Fi AP) 能否共存？
 ---------------------------------------------------------
 
   可以共存的。将两个连接的检测事件写成一个就可以实现共存。
@@ -1623,7 +1623,7 @@ ESP32-C5 如何配置工作的频段 (2.4 GHz/5.8 GHz)?
 
   - 可以执行以下操作优化：
 
-    1.  尝试关闭 WIFI AMPDU 功能；
+    1.  尝试关闭 Wi-Fi AMPDU 功能；
     2.  根据芯片型号参考 `Wi-Fi 驱动程序 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/api-guides/wifi.html#how-to-improve-wi-fi-performance>`_ 中的相关文档，尝试提升 Wi-Fi 性能。
 
   - 如果对端同样是 ESP 设备且时延要求极高，建议采用 `ESP-NOW <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32/api-reference/network/esp_now.html>`_ 等直连协议以降低时延。
@@ -1675,3 +1675,20 @@ ESP32-C5 2.4 GHz 和 5 GHz 扫描时的切换时间是多少？
 ------------------------------------------------------------------------------------------------------------------------
 
   1.5 ms。
+
+--------------
+
+ESP32-C5 开启蓝牙后，双频 Wi-Fi 扫描耗时较长，如何缩短等待时间并尽量减少漏扫？
+------------------------------------------------------------------------------------------------------------------------
+
+  蓝牙与 Wi-Fi 共用射频资源。开启蓝牙后，双频 Wi-Fi 扫描可能比仅开启 Wi-Fi 时明显更慢。扫描总耗时还取决于当前国家码允许的信道数（尤其是 5 GHz `DFS <https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.4/esp32c5/api-guides/wifi.html#dfs>`__ 信道的数量）、扫描方式和每个信道的驻留时间。
+
+  以 ESP-IDF v5.5.4 为例，建议按以下顺序优化：
+
+  1. **优先扫描常用信道**。将 ``wifi_scan_config_t`` 的 ``channel`` 设为 ``0``，通过 `channel_bitmap <https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.4/esp32c5/api-reference/network/esp_wifi.html#_CPPv4N18wifi_scan_config_t14channel_bitmapE>`__ 指定目标 AP 常用的信道。若第一批扫描已找到目标 AP，即可结束扫描；否则再补扫其余允许的信道。这样可更早获得首批结果，扫完两批的总耗时仍需实测。
+
+  2. **适当缩短被动扫描的驻留时间**。ESP32-C5 在 5 GHz DFS 信道上仅进行被动扫描，默认每个信道驻留 360 ms。可尝试将 ``wifi_scan_config_t`` 的 ``scan_time.passive`` 调至 240 ms 左右。在相同环境下对比调整前后的扫描耗时和目标 AP 发现率。驻留时间过短可能错过 Beacon 帧，导致漏扫。
+
+  3. **按产品需求限制允许使用的信道范围**。在符合当地法规的前提下，可调用 ``esp_wifi_set_country()`` 配置 ``wifi_country_t``。对于 2.4 GHz 频段，用 ``schan`` 和 ``nchan`` 设置起始信道和信道数量。对于 5 GHz 频段，在 ``WIFI_COUNTRY_POLICY_MANUAL`` 下用 ``wifi_5g_channel_mask`` 排除无需使用的 DFS 信道。该配置会保存到 flash 并影响设备可用的信道范围。若只需限制单次扫描，请优先使用 ``channel_bitmap``。
+
+  如果应用对扫描耗时要求较高，可关注后续 ESP-IDF 版本对 Wi-Fi 与蓝牙共存场景的扫描优化，并在目标环境中复测。
