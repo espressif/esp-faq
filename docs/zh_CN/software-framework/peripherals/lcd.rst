@@ -48,7 +48,7 @@ ESP32-P4 驱动 MIPI-DSI LCD 的一些说明
   - 部分 MIPI-DSI LCD 默认通过硬件配置为 4-lane，如 ILI9881C、JD9365，但大多数 IC 支持通过修改初始化寄存器切换为 2-lane，具体寄存器地址及操作因 IC 型号而异，需查阅 LCD 驱动 IC 技术规格书或咨询屏厂确认。ESP32-P4 仅支持 1-lane 和 2-lane 两种配置。
   - 配置 ``lane_bit_rate_mbps`` 时：最大不超过 1500 Mbps；建议最小不低于 480 Mbps。实际值可根据分辨率、刷新率、色深和通道数通过公式计算后预留 20% 余量确定，计算方法请参考 `MIPI DSI LCD 详解 <https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/display/lcd/mipi_dsi_lcd.html>`__。
   - MIPI-DSI 驱动默认开启了通信应答机制 (frame ACK)，如果 ESP 与 LCD 之间出现通信异常，ESP 可能会卡死并触发看门狗。此时请检查硬件连接是否正确、初始化命令是否正确、复位时序是否正确，或使用逻辑分析仪排查通信问题。
-  - 驱动 MIPI-DSI 屏幕需要为 MIPI DSI PHY 提供 2.5 V 的稳定电源（通过 LDO 获取），请参考对应示例代码的 LDO 配置部分。
+  - 驱动 MIPI-DSI 屏幕需要为 MIPI DSI PHY 提供 2.5 V 的稳定电源（通过 LDO 获取），请参考对应例程的 LDO 配置部分。
 
 --------------
 
@@ -118,9 +118,11 @@ ESP 系列芯片推荐驱动的 LCD 分辨率上限是多少？相应的帧率�
 
   使用 ESP32-S3、ESP32-S31 或 ESP32-P4 的原生 RGB 接口时，每帧的垂直总行数 (``v_res + vsync_pulse_width + vsync_back_porch + vsync_front_porch``) 应配置为不超过 1024 行。
 
+  如果 ESP32-S31 的 RGB 屏每帧需要超过 1024 行，可参考 `RGB VSYNC with PARLIO 例程 <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/lcd/rgb_parlio_vsync>`__，在 ESP-IDF v6.1 及以上版本中使用 PARLIO 生成 VSYNC。
+
 ---------------
 
-ESP32-S3R8 如何开启 PSRAM 120M Octal (DDR)？
+ESP32-S3R8 如何开启 PSRAM 120 MHz Octal (DDR)？
 ----------------------------------------------------------------------------------------------------------
 
   - ESP-IDF 需要使用 **release/v5.1** 及以上分支版本。
@@ -128,7 +130,7 @@ ESP32-S3R8 如何开启 PSRAM 120M Octal (DDR)？
   - ESP32-S3-WROOM-1-N16R16V 模组目前不支持此功能，如果启用，可能会出现芯片在上电时卡死然后复位的问题。
   - **需注意**，该特性是一种仍在测试完善中的实验功能，并具有以下温度风险：
 
-    - 在温度高于 65°C 的情况下，即使开启 ECC 功能也无法保证正常工作。
+    - 在温度高于 65 °C 的情况下，即使开启 ECC 功能也无法保证正常工作。
     - 温度变化也可能导致访问 PSRAM/flash 时程序崩溃，具体参考 `文档 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s3/api-guides/flash_psram_config.html#flash-psram-combination>`__。
 
 ---------------
@@ -149,7 +151,7 @@ ESP32-S3 如何在保证 RGB 屏幕显示正常的情况下提高 PCLK 的设置
 
     - 使用更高频率的 PSRAM 时钟，或者使用更宽的 PSRAM 总线（8 线）。
     - 减少其他外设对 PSRAM 带宽的占用，如 Wi-Fi、flash 等。
-    - 降低 Data Cache Line Size 到 32 Byte（使用 RGB Bounce Buffer 模式时需要设置到 64 Byte）。
+    - 降低 Data Cache Line Size 到 32 字节（使用 RGB Bounce Buffer 模式时需要设置到 64 字节）。
 
   - 开启 RGB 驱动的 Bounce Buffer 模式，并且 buffer 越大效果越好，使用方法请参考 `文档 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html>`__。需注意，由于该模式下是先通过 CPU 搬运 PSRAM 数据到 SRAM，再通过 GDMA 传输数据到 RGB 外设，因此需要同时开启 ``CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y``，否则可能会导致屏幕出现漂移。
   - 经过少量测试，4 线 PSRAM 80 MHz 时的 PCLK 最高设置至 11 MHz，8 线 PSRAM 80 MHz 时的 PCLK 最高设置至 22 MHz，8 线 PSRAM 120 MHz 时的 PCLK 最高设置至 30 MHz。
@@ -169,7 +171,7 @@ ESP 系列芯片的 LCD 应用支持哪些图片解码格式？
     - 硬件加速（仅支持的芯片）：JPEG、PJPG
 
   - **基于 LVGL 内置库**：LVGL 本身也提供了 PNG、BMP、GIF 等格式的解码支持，具体见 `LVGL libs <https://lvgl.io/docs/open/libs>`__。
-  - **EAF 动图格式**：乐鑫自定义动图格式，原生设计用于配合 `esp_emote_gfx <https://components.espressif.com/components/espressif2022/esp_emote_gfx>`__ 组件刷屏（分段解码），也已适配至 LVGL，参考 `EAF 动图格式示例 <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/gui/lvgl_eaf_player>`__。
+  - **EAF 动图格式**：乐鑫自定义动图格式，原生设计用于配合 `esp_emote_gfx <https://components.espressif.com/components/espressif2022/esp_emote_gfx>`__ 组件刷屏（分段解码），也已适配至 LVGL，参考 `EAF 动图格式例程 <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/gui/lvgl_eaf_player>`__。
 
 ------------------------
 
@@ -188,7 +190,7 @@ ESP 系列芯片的 LCD 应用支持哪些图片解码格式？
 
     - 提高 PSRAM 和 flash 带宽，比如在硬件允许的条件下，采用更高的频率或更大的位宽。
     - 开启 ``CONFIG_COMPILER_OPTIMIZATION_PERF``。
-    - 降低 Data Cache Line Size 到 32 Byte（使用 RGB Bounce Buffer 模式时需要设置到 64 Byte）。
+    - 降低 Data Cache Line Size 到 32 字节（使用 RGB Bounce Buffer 模式时需要设置到 64 字节）。
     - 开启 ``CONFIG_SPIRAM_FETCH_INSTRUCTIONS`` 和 ``CONFIG_SPIRAM_RODATA``。
     - （不推荐）开启 ``CONFIG_LCD_RGB_RESTART_IN_VSYNC``，可以在屏幕漂移后自动恢复，但无法避免该问题并且降低帧率。
 
@@ -200,7 +202,7 @@ ESP 系列芯片的 LCD 应用支持哪些图片解码格式？
       - 确认 ESP-IDF 版本为较新 (> 2022.12.12) 的 release/v5.0 及以上，因为旧版本不支持 XIP on PSRAM 的功能（release/v4.4 可以通过打补丁的方式实现，但不推荐）。
       - 确认 PSRAM 配置里面是否能开启 ``CONFIG_SPIRAM_FETCH_INSTRUCTIONS`` 和 ``CONFIG_SPIRAM_RODATA`` 这两项。如果只读段数据过大（如大量图片），会导致 PSRAM 空间不够，此时可以采用文件系统或将图片制作成 bin 加载到指定分区。
       - 确认内存 (SRAM) 是否有余量，大概需要占用 [10 × screen_width × 4] 字节。
-      - 设置 Data cache line size 为 64 Byte（可设置 Data cache size 为 32 KB 以节省内存）。
+      - 设置 Data Cache Line Size 为 64 字节（可设置 Data Cache size 为 32 KB 以节省内存）。
       - 设置 ``CONFIG_FREERTOS_HZ`` 为 1000。
       - 如以上均符合条件，那么就可以参考 `文档 <https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html>`__ 修改 RGB 驱动为 Bounce Buffer 模式。如果开启后仍存在漂移现象，可以尝试增大 buffer，但是会占用更多的 SRAM 内存。
       - 如操作 Wi-Fi 仍存在屏幕漂移问题，可以尝试关闭 PSRAM 里 ``CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP`` 一项（会占用较大 SRAM）。
@@ -347,7 +349,7 @@ LVGL 界面上的图片格式选择哪种比较好？有没有对比说明？
     - ``ESP_LVGL_ADAPTER_FREETYPE_SMALL_RENDER_POOL``：将 FreeType render pool 从 16 KB 降至 4 KB，可同时减少 LVGL v9 绘图线程的栈需求。
     - ``ESP_LVGL_ADAPTER_FREETYPE_MINIMAL_BUILD``：裁剪 FreeType 编译模块，仅保留 TTF/OTF 常用路径所需内容（去除 Type1/CID/BDF/PCF 等 legacy 驱动及压缩流辅助），可显著降低 flash 占用；若项目需要上述被裁剪的格式，请勿开启。
 
-    参考示例：`lvgl_freetype_font <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/gui/lvgl_freetype_font>`__。
+    参考例程：`lvgl_freetype_font <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/gui/lvgl_freetype_font>`__。
 
   - **Lottie**：一般需要分配 30 KB 以上的任务堆栈，参考 `lottie 移植 <https://docs.lvgl.io/9.1/libs/rlottie.html>`__。
 
@@ -399,7 +401,7 @@ ESP32-S2 USB 摄像头和 I80 LCD 同时使用会导致 LCD 显示缺图像或�
 ESP32-S3 是否支持 RGB888？
 ---------------------------------------------------------------------------------------------------------------------------
 
-  ESP32-S3 最多支持 16 根并行 RGB 数据线。对于 8 位串行 RGB888 屏，可在 ESP-IDF v6.x 的 ``esp_lcd_rgb_panel_config_t`` 中设置以下字段。使用 ESP-IDF v5.5 时，色深字段应写为 ``.bits_per_pixel = 24``。
+  ESP32-S3 最多支持 16 根并行 RGB 数据线。对于 8-bit 串行 RGB888 屏，可在 ESP-IDF v6.x 的 ``esp_lcd_rgb_panel_config_t`` 中设置以下字段。使用 ESP-IDF v5.5 时，色深字段应写为 ``.bits_per_pixel = 24``。
 
   .. code-block:: c
 
@@ -505,7 +507,7 @@ LVGL 统计的 CPU 占用率过高，有没有什么影响？
 ESP32-P4 是否支持输出 HDMI 信号？
 -------------------------------------------------------------------------------
 
-  ESP32-P4 不支持直接输出 HDMI 信号，但可以通过 MIPI-DSI 转 HDMI 的芯片来实现 HDMI 信号输出。乐鑫支持的 MIPI-DSI 转 HDMI 芯片包括 `LT8912B <https://github.com/espressif/esp-bsp/tree/master/components/lcd/esp_lcd_lt8912b>`__，相关使用方法可参考 `示例代码 <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/lcd/hdmi_video_renderer>`__。另见 `LT9611 示例 <https://github.com/espressif/esp-idf/tree/v6.1.1/examples/peripherals/lcd/dsi_hdmi_bridge>`__。
+  ESP32-P4 不支持直接输出 HDMI 信号，但可以通过 MIPI-DSI 转 HDMI 的芯片来实现 HDMI 信号输出。乐鑫支持的 MIPI-DSI 转 HDMI 芯片包括 `LT8912B <https://github.com/espressif/esp-bsp/tree/master/components/lcd/esp_lcd_lt8912b>`__，相关使用方法可参考 `例程 <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/lcd/hdmi_video_renderer>`__。另见 `LT9611 例程 <https://github.com/espressif/esp-idf/tree/v6.1.1/examples/peripherals/lcd/dsi_hdmi_bridge>`__。
 
 ---------------------------
 
@@ -513,7 +515,7 @@ ESP32-P4 是否支持输出 HDMI 信号？
 ----------------------------------------------------------------------------------------------------------
 
   - 推荐使用 `esp_lvgl_adapter 组件 <https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/display/tools/esp_lvgl_adapter.html>`__。该组件提供了高效率旋转、防撕裂、帧率提升等特性，并且支持 LVGL v8 和 v9 版本。
-  - 参考示例代码 `esp_lvgl_adapter 示例 <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/gui/lvgl_common_demo>`__。
+  - 参考例程 `esp_lvgl_adapter 例程 <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/gui/lvgl_common_demo>`__。
 
 --------------
 
@@ -548,7 +550,7 @@ ESP32-P4 驱动 MIPI-DSI LCD 无图像显示，且无其他报错日志，如何
 ESP32-P4 驱动 MIPI-DSI LCD 出现画面扭曲或错位，如何处理？
 -------------------------------------------------------------------
 
-  该问题一般由 ``lane_bit_rate_mbps`` 与实际 ``pixel_clock`` 不匹配，或 ``lane_bit_rate_mbps`` 与屏幕要求的速率不匹配引起。可根据分辨率、刷新率、色深和 lane 数量重新计算 ``lane_bit_rate_mbps`` （预留约 20% 余量），具体计算方法请参考 `MIPI DSI LCD 详解 <https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/display/lcd/mipi_dsi_lcd.html>`__。注意 ESP32-P4 上 ``lane_bit_rate_mbps`` 最大不超过 1500，建议最小不低于 480。
+  该问题一般由 ``lane_bit_rate_mbps`` 与实际 ``pixel_clock`` 不匹配，或 ``lane_bit_rate_mbps`` 与屏幕要求的速率不匹配引起。可根据分辨率、刷新率、色深和 lane 数量重新计算 ``lane_bit_rate_mbps`` （预留约 20% 余量），具体计算方法请参考 `MIPI DSI LCD 详解 <https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/display/lcd/mipi_dsi_lcd.html>`__。注意 ESP32-P4 上 ``lane_bit_rate_mbps`` 最大不超过 1500 Mbps，建议最小不低于 480 Mbps。
 
 ---------------------------
 

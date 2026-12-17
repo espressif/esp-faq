@@ -118,9 +118,11 @@ What is the recommended upper limit of LCD resolution for ESP series chips? What
 
   When using the native RGB interface on ESP32-S3, ESP32-S31, or ESP32-P4, configure at most 1024 total lines per frame (``v_res + vsync_pulse_width + vsync_back_porch + vsync_front_porch``).
 
+  If an ESP32-S31 RGB panel needs more than 1024 lines per frame, see the `RGB VSYNC with PARLIO example <https://github.com/espressif/esp-iot-solution/tree/master/examples/display/lcd/rgb_parlio_vsync>`__, and use PARLIO to generate VSYNC on ESP-IDF v6.1 or later.
+
 ----------------
 
-How can I enable PSRAM 120M Octal (DDR) on ESP32-S3R8?
+How can I enable PSRAM 120 MHz Octal (DDR) on ESP32-S3R8?
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   - ESP-IDF v5.1 or later versions are required.
@@ -128,7 +130,7 @@ How can I enable PSRAM 120M Octal (DDR) on ESP32-S3R8?
   - The ESP32-S3-WROOM-1-N16R16V module currently does not support this feature. If enabled, the chip may freeze upon power-up and then reset.
   - **Please note** it is an experimental feature still in testing and may come with the following temperature risks:
 
-    - The chip may not work properly even with ECC enabled when the temperature is above 65°C.
+    - The chip may not work properly even with ECC enabled when the temperature is above 65 °C.
     - Temperature changes may also cause program crashes when accessing PSRAM/flash. For more details, please refer to `SPI Flash and External SPI RAM Configuration <https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/flash_psram_config.html#all-supported-modes-and-speeds>`__.
 
 ----------------
@@ -149,7 +151,7 @@ How can I increase the upper limit of PCLK settings on ESP32-S3 while ensuring n
 
     - Use a higher frequency PSRAM clock or a wider PSRAM bus (Octal).
     - Reduce the PSRAM bandwidth occupied by other peripherals like Wi-Fi, flash, etc.
-    - Decrease the Data Cache Line Size to 32 Bytes (set to 64 Bytes when using RGB Bounce Buffer mode).
+    - Decrease the Data Cache Line Size to 32 bytes (set to 64 bytes when using RGB Bounce Buffer mode).
 
   - Enable the Bounce Buffer mode of the RGB driver. The larger the buffer, the better the effect. For usage, please refer to the `documentation <https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html>`__. Please note that in this mode, the CPU first moves PSRAM data to SRAM, and then the GDMA transfers data to the RGB peripheral. Therefore, it is necessary to enable ``CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y``. Otherwise, it may cause the screen to drift.
   - Based on limited testing, for Quad PSRAM at 80 MHz, the highest PCLK setting is around 11 MHz; for Octal PSRAM at 80 MHz, the highest PCLK setting is around 22 MHz; for Octal PSRAM at 120 MHz, the highest PCLK setting is around 30 MHz.
@@ -188,7 +190,7 @@ Why do I get drift (overall drift of the display) when ESP32-S3 is driving an RG
 
     - Improve PSRAM and flash bandwidth. For example, use a higher frequency or larger bit width under the conditions allowed by the hardware.
     - Enable ``CONFIG_COMPILER_OPTIMIZATION_PERF``.
-    - Reduce the Data Cache Line Size to 32 Bytes (set to 64 Bytes when using the RGB Bounce Buffer mode).
+    - Reduce the Data Cache Line Size to 32 bytes (set to 64 bytes when using the RGB Bounce Buffer mode).
     - Enable ``CONFIG_SPIRAM_FETCH_INSTRUCTIONS`` and ``CONFIG_SPIRAM_RODATA``.
     - (Not Recommended) Enable ``CONFIG_LCD_RGB_RESTART_IN_VSYNC`` to automatically recover after screen drifting, but this cannot completely avoid the issue and may reduce the frame rate.
 
@@ -200,7 +202,7 @@ Why do I get drift (overall drift of the display) when ESP32-S3 is driving an RG
       - Make sure the ESP-IDF version is release/v5.0 or newer (released after 2022.12.12), as older versions do not support the XIP on PSRAM function. (release/v4.4 supports this function through patching, but it is not recommended)
       - Confirm whether ``CONFIG_SPIRAM_FETCH_INSTRUCTIONS`` and ``CONFIG_SPIRAM_RODATA`` can be enabled in the PSRAM configuration. If the read-only data segment is too large (such as a large number of images), it may cause insufficient PSRAM space. At this time, you can use the file system or make the images into a bin to load into the designated partition.
       - Check if there is any memory (SRAM) left, and it takes about [10 × screen_width × 4] bytes.
-      - Set Data cache line size to 64 Bytes (you can set Data cache size to 32 KB to save memory).
+      - Set Data Cache Line Size to 64 bytes (you can set Data Cache size to 32 KB to save memory).
       - Set ``CONFIG_FREERTOS_HZ`` to 1000.
       - If all the above conditions are met, you can refer to the `documentation <https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html>`__ to modify the RGB driver to Bounce Buffer mode. If drift still occurs after enabling, you can try to increase the buffer, but this will consume more SRAM memory.
       - If you still have the drift problem when dealing with Wi-Fi, you can try to turn off ``CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP`` in PSRAM, which takes up much SRAM space.
@@ -548,7 +550,7 @@ ESP32-P4 drives a MIPI-DSI LCD with no image and no other error logs. How to tro
 ESP32-P4 drives a MIPI-DSI LCD with twisted or misaligned images. How to handle this?
 ----------------------------------------------------------------------------------------------------------------
 
-  This issue is generally caused by a mismatch between ``lane_bit_rate_mbps`` and the actual ``pixel_clock``, or between ``lane_bit_rate_mbps`` and the rate required by the panel. Recalculate ``lane_bit_rate_mbps`` based on resolution, refresh rate, color depth, and lane count (with about a 20% margin). For the calculation method, please refer to `MIPI DSI LCD Detailed Guide <https://docs.espressif.com/projects/esp-iot-solution/en/latest/display/lcd/mipi_dsi_lcd.html>`__. Note that on ESP32-P4, ``lane_bit_rate_mbps`` must not exceed 1500, and a minimum of 480 is recommended.
+  This issue is generally caused by a mismatch between ``lane_bit_rate_mbps`` and the actual ``pixel_clock``, or between ``lane_bit_rate_mbps`` and the rate required by the panel. Recalculate ``lane_bit_rate_mbps`` based on resolution, refresh rate, color depth, and lane count (with about a 20% margin). For the calculation method, please refer to `MIPI DSI LCD Detailed Guide <https://docs.espressif.com/projects/esp-iot-solution/en/latest/display/lcd/mipi_dsi_lcd.html>`__. Note that on ESP32-P4, ``lane_bit_rate_mbps`` must not exceed 1500 Mbps, and a minimum of 480 Mbps is recommended.
 
 ---------------------------
 
