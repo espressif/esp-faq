@@ -596,3 +596,16 @@ What is the difference between the ESP32-S31-WROOM-1 and ESP32-S31-WROOM-3 modul
 
   - The ESP32-S31-WROOM-1 module uses a castellated (stamp-hole) package.
   - The ESP32-S31-WROOM-3 module uses a surface-mount (SMD) package.
+
+--------------
+
+Can my application keep GPIO25 low from power-up on ESP32-P4 to prevent a brief high pulse?
+------------------------------------------------------------------------------------------------------------------------
+
+  No. By default, ESP32-P4 uses GPIO25 as the USB Serial/JTAG D+ pin. Its `internal pull-up <https://docs.espressif.com/projects/esp-iot-solution/en/latest/usb/usb_overview/usb_serial_jtag.html#using-usb-serial-jtag-pins-as-normal-gpio>`__ takes effect at power-on reset, before the bootloader or application runs. When the application configures the pin as a regular GPIO, the ESP-IDF GPIO driver automatically disables the USB pull-up. Driving the pin low at that point cannot prevent the initial high pulse.
+
+  If the external circuit requires a low level from power-up, consider these options in order of preference:
+
+  1. **Use another pin if possible.** Choose a GPIO that has no pull-up enabled at power-up and is neither a strapping pin nor a USB pin. This preserves USB flashing and debugging.
+
+  2. **If you must use GPIO25, control the signal in hardware.** USB D+ has a strong internal pull-up in the kΩ range. A typical 10 kΩ pull-down usually cannot hold the pin reliably low. Depending on the low-level input threshold of the external circuit, use a stronger pull-down, or add a power-up isolation or gating circuit. If USB is also required, verify the effect of the external circuit on USB signaling.
