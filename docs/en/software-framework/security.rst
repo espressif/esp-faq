@@ -205,7 +205,9 @@ After enabling Secure Boot, why can't the new bootloader.bin be flashed using th
 After enabling Secure Boot or flash encryption, how can I view the security-related information in the device?
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  Please use the command `esptool.py --no-stub get_security_info` to view the security information of the device.
+  With esptool v5, run ``esptool --no-stub get-security-info`` to view the device's security information. With esptool v4, run ``esptool.py --no-stub get_security_info``.
+
+  For example, on ESP32-C3 in Secure UART Download mode, this command returns a summary of security features. It cannot read the full eFuse contents. If UART download mode is permanently disabled, you cannot query the device through this interface.
 
 ------------
 
