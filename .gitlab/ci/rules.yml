@@ -50,6 +50,13 @@
   rules:
     - <<: *if-label-doc-link-check
 
+.rules:pre_check:mr_docs:
+  rules:
+    - <<: *if-label-pre_check
+    - <<: *if-trigger-job
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes: *patterns-docs
+
 .rules:pre_check:readme:
   rules:
     - <<: *if-protected

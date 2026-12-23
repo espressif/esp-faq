@@ -142,6 +142,7 @@ How can I reduce power consumption when using ESP-NOW?
   - You can use the following methods to reduce power consumption:
 
     - If you use an ESP-IDF version earlier than v5.0, when not connected to an AP, you can configure the wake window and interval with `esp_now_set_wake_window() <https://docs.espressif.com/projects/esp-idf/en/release-v4.4/esp32/api-reference/network/esp_now.html#_CPPv423esp_now_set_wake_window8uint16_t>`__ and `esp_wifi_set_connectionless_wake_interval() <https://docs.espressif.com/projects/esp-idf/en/v4.4.4/esp32/api-reference/network/esp_wifi.html#_CPPv441esp_wifi_set_connectionless_wake_interval8uint16_t>`__ to save power.
+
     - If you use ESP-IDF v5.0 or later, the function names and meanings have changed. Whether or not the device is connected to an AP, you can use `esp_now_set_wake_window() <https://docs.espressif.com/projects/esp-idf/en/release-v5.0/esp32/api-reference/network/esp_now.html#_CPPv423esp_now_set_wake_window8uint16_t>`__ and `esp_wifi_connectionless_module_set_wake_interval() <https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_wifi.html#_CPPv448esp_wifi_connectionless_module_set_wake_interval8uint16_t>`__ to set the wake window and interval.
 
   - Note that window synchronization between the sender and the receiver must be considered in the application-layer design. The chip wakes up at every interval and stays awake for the configured window duration. In this case, you also need to set ``CONFIG_ESP_WIFI_STA_DISCONNECTED_PM_ENABLE=y`` in ``sdkconfig.defaults``.
