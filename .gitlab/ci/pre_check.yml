@@ -9,7 +9,7 @@ variables:
 
 .doc_linkcheck_template:
     stage: pre_check
-    image: $ESP_DOCS_ENV_IMAGE
+    image: $ESP_IDF_DOC_ENV_IMAGE
     allow_failure: true
     tags:
       - build_docs
@@ -25,6 +25,40 @@ doc_linkcheck:
     - .before_script_install_requirements
     - .doc_linkcheck_template
     - .rules:pre_check:linkcheck
+
+check_line_alignment:
+  stage: pre_check
+  image: $ESP_IDF_DOC_ENV_IMAGE
+  tags:
+    - build_docs
+  extends:
+    - .rules:pre_check:mr_docs
+  script:
+    - |
+      if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ] && git fetch origin "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --depth=1; then
+        BASE_REF="$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+      else
+        git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+        BASE_REF="origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+      fi
+      python3 "$CI_PROJECT_DIR/.gitlab/tools/detect_inconsistent_line_num.py" --diff-base "$BASE_REF" --require-both-modified
+
+check_changed_urls:
+  stage: pre_check
+  image: $ESP_IDF_DOC_ENV_IMAGE
+  tags:
+    - build_docs
+  extends:
+    - .rules:pre_check:mr_docs
+  script:
+    - |
+      if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ] && git fetch origin "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --depth=1; then
+        BASE_REF="$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+      else
+        git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+        BASE_REF="origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+      fi
+      python3 "$CI_PROJECT_DIR/.gitlab/tools/check_changed_urls.py" --diff-base "$BASE_REF"
 
 ci_always:
   stage: pre_check
